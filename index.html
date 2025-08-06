@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pomodoro Timer 🍓</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🎀 Pomodoro Timer 🎀</h1>
+
+    <div class="inputs">
+      <label>
+        Focus (min):
+        <input type="number" id="focusInput" value="25" min="1" />
+      </label>
+      <label>
+        Break (min):
+        <input type="number" id="breakInput" value="5" min="1" />
+      </label>
+    </div>
+
+    <div class="progress-ring">
+      <svg width="180" height="180">
+        <circle r="80" cx="90" cy="90" class="bg" />
+        <circle r="80" cx="90" cy="90" class="progress" />
+      </svg>
+      <div id="timer">25:00</div>
+    </div>
+
+    <p id="mode-label">🍓 Focus Time</p>
+
+    <div class="buttons">
+      <button onclick="startTimer()">Start</button>
+      <button onclick="pauseTimer()">Pause</button>
+      <button onclick="resetTimer()">Reset</button>
+    </div>
+
+    <div class="theme-toggle">
+      <label class="switch">
+        <input type="checkbox" id="themeToggle" />
+        <span class="slider"></span>
+      </label>
+      <span class="toggle-label">Dark Mode</span>
+    </div>
+
+    <p class="note">🌸 Customize your flow & stay productive!</p>
+
+    <div class="community">
+      <h2>🎯 Community Focus Log</h2>
+      <ul id="community-log"></ul>
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="firebase.js"></script>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- App Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
